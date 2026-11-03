@@ -65,4 +65,4 @@ Blog metadata is defined in `app/content/blogPosts.ts` in newest-first order and
 
 - `robots.txt` (`app/robots.ts`) explicitly allows AI search and answer crawlers (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended, Applebot-Extended, Bingbot, and others).
 - `/llms.txt` and `/llms-full.txt` are generated from `app/content/llms.ts`, `faqs.ts`, and `blogPosts.ts`, so new posts and FAQ answers appear there automatically. Update the facts in `llms.ts` if pricing, platforms, or privacy behavior change.
-- After a deploy is live, run `npm run indexnow` (after `npm run build`) to notify Bing, which feeds ChatGPT search. Pass paths to submit only some URLs, e.g. `npm run indexnow -- /blog/new-post/`. The key file is in `public/`.
+- After a deploy is live, run `npm run indexnow` (after `npm run build`) to notify Bing, which feeds ChatGPT search. Pass full URLs to submit only some pages, e.g. `npm run indexnow -- https://getfawnly.com/blog/new-post/` (Git Bash rewrites bare `/paths` into Windows paths). The key file is in `public/`.

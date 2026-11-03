@@ -1,6 +1,6 @@
 // Tells Bing (and other IndexNow engines) that pages changed. Run after a deploy is live:
 //   npm run build && npm run indexnow            -> every URL in out/sitemap.xml
-//   npm run indexnow -- /blog/new-post/          -> just these paths
+//   npm run indexnow -- https://getfawnly.com/blog/new-post/   -> just these URLs
 import { readFileSync } from "node:fs";
 
 const host = "getfawnly.com";
