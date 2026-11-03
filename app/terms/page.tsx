@@ -14,11 +14,11 @@ export default function Terms() {
     <main className="page"><article className="wrap legal-page prose">
       <span className="eyebrow">Fawnly legal</span>
       <h1 className="display legal-title">Terms of Use</h1>
-      <p className="legal-updated">Last updated: July 22, 2026</p>
+      <p className="legal-updated">Last updated: November 3, 2026</p>
       <p>These Terms govern your use of the Fawnly app. By downloading or using Fawnly, you agree to these Terms. If you do not agree, please do not use the app.</p>
 
       <h2>License</h2>
-      <p>We grant you a personal, non-transferable, non-exclusive license to use Fawnly on Apple-branded or Android devices that you own or control, in accordance with these Terms and the app store’s usage rules.</p>
+      <p>We grant you a personal, non-transferable, non-exclusive license to use Fawnly on Apple-branded devices that you own or control, in accordance with these Terms and the app store’s usage rules.</p>
 
       <h2>Fawnly Plus Subscriptions</h2>
       <p>Fawnly Plus is an optional auto-renewable subscription that unlocks premium themes, Month and Year history and older periods, distance-first Home and share cards, custom hero fonts, an optional weekly recap, premium activity types, and route-sharing cards. It is offered monthly and yearly, with localized pricing shown before purchase.</p>

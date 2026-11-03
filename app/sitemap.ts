@@ -10,8 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPosts.map((post) => ({ path: "blog/" + post.slug, lastModified: post.dateModified })),
     { path: "download", lastModified: "2026-10-22" },
     { path: "support", lastModified: "2026-11-03" },
-    { path: "privacy", lastModified: "2026-07-22" },
-    { path: "terms", lastModified: "2026-07-22" },
+    { path: "privacy", lastModified: "2026-11-03" },
+    { path: "terms", lastModified: "2026-11-03" },
   ];
 
   return pages.map(({ path, lastModified }) => ({

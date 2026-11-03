@@ -14,7 +14,7 @@ export default function Privacy() {
     <main className="page"><article className="wrap legal-page prose">
       <span className="eyebrow">Local-first by design</span>
       <h1 className="display legal-title">Fawnly Privacy Policy</h1>
-      <p className="legal-updated">Last updated: July 22, 2026</p>
+      <p className="legal-updated">Last updated: November 3, 2026</p>
       <p>Fawnly is a local-first walking and activity app. It helps you view Apple Health activity, record outdoor walks and other supported activities, keep route history, use Home Screen widgets, and personalize your experience.</p>
 
       <h2>Data Stored on Your Device</h2>
@@ -42,9 +42,6 @@ export default function Privacy() {
 
       <h2>Motion & Fitness and Cadence</h2>
       <p>Fawnly may request Motion & Fitness access when you start a recorded activity, only to show optional live steps for that session. If unavailable, session steps are shown as unavailable. Paced Walk can play a metronome-style cadence beat; Fawnly does not request microphone access or record audio.</p>
-
-      <h2>Android Step Counting</h2>
-      <p>On Android, Fawnly reads activity from Health Connect when it is available and you grant permission; otherwise it counts live steps using the device step sensor while the app is open. Android distance and calorie values may be estimates. This activity data is used only inside Fawnly and stays on your device.</p>
 
       <h2>Notifications</h2>
       <p>Notifications are optional. Fawnly can schedule a local daily reminder, and Plus subscribers can enable a weekly recap that opens the weekly step card. These notifications do not include exact step counts, calories, or distance. Permission is requested only when you choose to enable a reminder.</p>
