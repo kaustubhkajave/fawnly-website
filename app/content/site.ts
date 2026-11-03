@@ -10,3 +10,8 @@ export const defaultSocialImage = {
 
 // A page that sets its own `openGraph` replaces the layout's entirely, so spread this in.
 export const sharedOpenGraph = { siteName: "Fawnly", locale: "en_US", type: "website" } as const;
+
+export const APP_STORE_URL = "https://apps.apple.com/app/fawnly-step-tracker/id6783288513";
+export const DEVELOPER_URL = "https://apps.apple.com/developer/kaustubh-kajave/id6783288515";
+export const CONTACT_EMAIL = "fawnlyapp@outlook.com";
+export const MIN_IOS = "16.4";

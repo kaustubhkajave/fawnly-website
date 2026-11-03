@@ -4,6 +4,7 @@ import { BlogArticleCard } from "./components/BlogArticleCard";
 import { Activities, FAQ, Features, HeroScene, Plus, ScreenshotStory, Themes } from "./components/HomeSections";
 import { faqItems } from "./content/faqs";
 import { blogPosts } from "./content/blogPosts";
+import { APP_STORE_URL, CONTACT_EMAIL, DEVELOPER_URL, MIN_IOS } from "./content/site";
 
 export const metadata: Metadata = {
   title: "Fawnly — Calm Walking & Step Tracker for iPhone",
@@ -21,26 +22,36 @@ export default function Home() {
         name: "Fawnly",
         url: "https://getfawnly.com/",
         logo: { "@type": "ImageObject", url: "https://getfawnly.com/images/app-icon.png", width: 1024, height: 1024 },
-        email: "fawnlyapp@outlook.com",
+        email: CONTACT_EMAIL,
+        description: "Fawnly makes a calm, local-first step tracker and walking app for iPhone.",
+        founder: { "@type": "Person", name: "Kaustubh Kajave", url: DEVELOPER_URL },
+        sameAs: [APP_STORE_URL, DEVELOPER_URL],
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, url: "https://getfawnly.com/support/" },
       },
       { "@type": "WebSite", "@id": "https://getfawnly.com/#website", name: "Fawnly", url: "https://getfawnly.com/", description: metadata.description, inLanguage: "en", publisher: { "@id": "https://getfawnly.com/#organization" } },
       {
-        "@type": "SoftwareApplication",
+        "@type": "MobileApplication",
         "@id": "https://getfawnly.com/#app",
         name: "Fawnly",
+        alternateName: "Fawnly: Step Tracker",
         image: "https://getfawnly.com/images/app-icon.png",
         publisher: { "@id": "https://getfawnly.com/#organization" },
         applicationCategory: "HealthApplication",
         applicationSubCategory: "Walking and activity tracker",
-        operatingSystem: "iOS",
-        downloadUrl: "https://apps.apple.com/in/app/fawnly/id6783288513",
+        operatingSystem: `iOS ${MIN_IOS} or later`,
+        availableOnDevice: "iPhone",
+        downloadUrl: APP_STORE_URL,
+        installUrl: APP_STORE_URL,
+        sameAs: [APP_STORE_URL],
+        isAccessibleForFree: true,
+        privacyPolicy: "https://getfawnly.com/privacy/",
         url: "https://getfawnly.com/",
         description: metadata.description,
-        featureList: ["Apple Health activity summary", "Outdoor walk recording", "Private GPS route history", "Home Screen widgets", "Live Activities", "Week, Month, and Year history", "Themes and hero fonts", "Share cards"],
+        featureList: ["Apple Health activity summary", "Outdoor walk recording", "Private GPS route history", "Home Screen step widgets", "Live Activities", "Daily step goal and reminders", "Miles or kilometres", "No account, ads, or cross-app tracking", "Week, Month, and Year history", "Themes and hero fonts", "Share cards"],
         screenshot: ["https://getfawnly.com/images/screens/latest/home-warm-green.webp", "https://getfawnly.com/images/screens/latest/history-month.webp", "https://getfawnly.com/images/screens/latest/themes.webp"],
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free download with an optional Fawnly Plus subscription." },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: APP_STORE_URL, availability: "https://schema.org/InStock", category: "free", description: "Free download with an optional Fawnly Plus monthly or yearly subscription." },
       },
-      { "@type": "FAQPage", mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+      { "@type": "FAQPage", "@id": "https://getfawnly.com/#faq", mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
     ],
   };
 

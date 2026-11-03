@@ -188,6 +188,6 @@ export function Plus() {
 
 export function FAQ() {
   return (
-    <section className="section"><div className="wrap faq-grid"><div><span className="eyebrow">A few gentle answers</span><h2 className="h2">Questions,<br /><span className="serif">answered.</span></h2></div><div className="faq">{faqItems.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+    <section className="section"><div className="wrap faq-grid"><div><span className="eyebrow">A few gentle answers</span><h2 className="h2">Questions,<br /><span className="serif">answered.</span></h2><p className="faq-about"><strong>About Fawnly:</strong> Fawnly is a free, calm step tracker and walking app for iPhone (iOS 16.4 or later). It reads your steps from Apple Health, records outdoor walks with private routes, and adds Home Screen widgets. No account, no ads, no tracking. An optional Fawnly Plus subscription adds themes, longer history, and more activity types.</p></div><div className="faq">{faqItems.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
   );
 }

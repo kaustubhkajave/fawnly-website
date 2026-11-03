@@ -134,6 +134,8 @@ img { max-width: 100%; }
 .blog-card > a { margin-top: auto; color: var(--green); font-size: .76rem; font-weight: 750; }
 
 .faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; }
+.faq-about { max-width: 420px; margin: 24px 0 0; color: #68766e; font-size: .9rem; line-height: 1.72; }
+.faq-about strong { color: var(--ink); }
 .faq details { padding: 20px 0; border-top: 1px solid var(--line); }
 .faq summary { display: flex; justify-content: space-between; gap: 20px; color: var(--ink); font-size: .94rem; font-weight: 750; cursor: pointer; list-style: none; }
 .faq summary::after { color: var(--green); content: "+"; }
