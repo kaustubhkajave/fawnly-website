@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 };
 
 const screens = [
-  ["/images/screens/latest/home-warm-green.webp", "Fawnly Home showing today’s steps and goal progress"],
-  ["/images/screens/latest/history-month.webp", "Fawnly History showing a month of walking"],
-  ["/images/screens/latest/themes.webp", "Fawnly theme picker"],
+  ["/images/screens/latest/home-clay-trail.webp", "Fawnly Home in the free Clay Trail theme, showing today’s steps and goal progress"],
+  ["/images/screens/latest/home-woolly-skies.webp", "Fawnly Home in the Woolly Skies theme"],
+  ["/images/screens/latest/themes-illustrated.webp", "Fawnly theme picker with illustrated themes"],
 ];
 
 const steps = [

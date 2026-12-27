@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AppStoreButton } from "./components/AppStoreButton";
 import { BlogArticleCard } from "./components/BlogArticleCard";
-import { Activities, FAQ, Features, HeroScene, Plus, ScreenshotStory, Themes } from "./components/HomeSections";
+import { Activities, FAQ, Features, HeroScene, Plus, ScreenshotStory, Themes, WhatsNew } from "./components/HomeSections";
 import { faqItems } from "./content/faqs";
 import { blogPosts } from "./content/blogPosts";
 import { APP_STORE_URL, CONTACT_EMAIL, DEVELOPER_URL, MIN_IOS } from "./content/site";
@@ -47,8 +47,8 @@ export default function Home() {
         privacyPolicy: "https://getfawnly.com/privacy/",
         url: "https://getfawnly.com/",
         description: metadata.description,
-        featureList: ["Apple Health activity summary", "Outdoor walk recording", "Private GPS route history", "Home Screen step widgets", "Live Activities", "Daily step goal and reminders", "Miles or kilometres", "No account, ads, or cross-app tracking", "Week, Month, and Year history", "Themes and hero fonts", "Share cards"],
-        screenshot: ["https://getfawnly.com/images/screens/latest/home-warm-green.webp", "https://getfawnly.com/images/screens/latest/history-month.webp", "https://getfawnly.com/images/screens/latest/themes.webp"],
+        featureList: ["Apple Health activity summary", "Outdoor walk recording", "Private GPS route history", "Home Screen step widgets", "Lock Screen step widgets", "Live Activities", "Daily step goal and reminders", "Miles or kilometres", "No account, ads, or cross-app tracking", "Week, Month, and Year history", "Themes and hero fonts", "Share cards", "Stats on your own photo"],
+        screenshot: ["https://getfawnly.com/images/screens/latest/home-clay-trail.webp", "https://getfawnly.com/images/screens/latest/history-week.webp", "https://getfawnly.com/images/screens/latest/themes-illustrated.webp"],
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: APP_STORE_URL, availability: "https://schema.org/InStock", category: "free", description: "Free download with an optional Fawnly Plus monthly or yearly subscription." },
       },
       { "@type": "FAQPage", "@id": "https://getfawnly.com/#faq", mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
@@ -66,7 +66,7 @@ export default function Home() {
                 <span className="display font-display">Walk gently.<br /><span className="serif">Track beautifully.</span></span>
               </h1>
               <p>See your Apple Health activity, record outdoor walks, keep private routes, use widgets, and follow richer walking progress—all in a step tracker designed to feel calm.</p>
-              <div className="hero-actions"><AppStoreButton /><a className="btn btn-ghost" href="#features">See what’s new <span aria-hidden="true">↓</span></a></div>
+              <div className="hero-actions"><AppStoreButton /><a className="btn btn-ghost" href="#new">See what’s new <span aria-hidden="true">↓</span></a></div>
             </div>
             <HeroScene />
           </div>
@@ -76,6 +76,7 @@ export default function Home() {
           <span>Apple Health, with permission</span><span>No account or cloud sync</span><span>No ads or cross-app tracking</span><span>GPS only when you record</span><span>Built for everyday walking</span>
         </div>
 
+        <WhatsNew />
         <Features />
         <ScreenshotStory />
         <Activities />

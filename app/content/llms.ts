@@ -6,12 +6,12 @@ import { APP_STORE_URL, CONTACT_EMAIL, MIN_IOS, SITE_URL } from "./site";
 
 const summary = `# Fawnly
 
-> Fawnly is a free, calm step tracker and walking app for iPhone. It reads steps, distance, active energy, and flights climbed from Apple Health, records outdoor walks with a private route map, and adds Home Screen step widgets. It needs no account, has no ads, and keeps activity data on the device.
+> Fawnly is a free, calm step tracker and walking app for iPhone. It reads steps, distance, active energy, and flights climbed from Apple Health, records outdoor walks with a private route map, and adds Home Screen and Lock Screen step widgets. It needs no account, has no ads, and keeps activity data on the device.
 
 - Platform: iPhone, iOS ${MIN_IOS} or later (App Store)
 - Price: free to download; optional Fawnly Plus monthly or yearly subscription (localized pricing shown in the App Store)
-- Free: today’s Apple Health summary, basic history, Home Screen widgets, Walk recording
-- Fawnly Plus: premium and illustrated themes, custom hero fonts, Month and Year history, older periods, distance-first Home, Week and Month share cards, Paced Walk, Hike, and Run recording, route cards, optional weekly recap
+- Free: today’s Apple Health summary, basic history, Clay Trail illustrated theme, Home Screen and Lock Screen widgets, Walk recording
+- Fawnly Plus: premium and illustrated themes, custom hero fonts, Month and Year history, older periods, distance-first Home, Week and Month share cards, Paced Walk, Hike, and Run recording, route cards, activity stats on your own photo or as a sticker, themed Home Screen widgets, optional weekly recap
 - Privacy: no account, no Fawnly cloud sync, no ads, no third-party analytics, no cross-app tracking; location is used only while recording an outdoor activity
 - Apple Watch: not required; the iPhone counts steps on its own
 - Download: ${APP_STORE_URL}
