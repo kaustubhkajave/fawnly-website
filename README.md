@@ -57,7 +57,7 @@ Blog metadata is defined in `app/content/blogPosts.ts` in newest-first order and
 
 ## Notes
 
-- Privacy, Support, and Terms reflect the July 22, 2026 source documents, with Android references removed on November 3, 2026 (no Android release). Keep them synchronized with the app and store listing when behavior changes.
+- Privacy, Support, and Terms reflect the July 22, 2026 source documents, with Android references removed on November 3, 2026 (no Android release), and widgets, Body Mass, map cards, camera and photos updated on December 27, 2026. Keep them synchronized with the app and store listing when behavior changes.
 - Production URLs, canonical metadata, sitemap entries, and `public/CNAME` use `https://getfawnly.com`.
 - The App Store CTA points to the India App Store URL supplied for Fawnly.
 

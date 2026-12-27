@@ -99,7 +99,7 @@ const stories = [
   ["Steps or distance, your way", "Lead with steps or make distance the big number on Home, in miles or kilometres. Your other stats and the weekly chart stay right below.", "/images/screens/latest/home-distance.webp", "Fawnly Home leading with 2.1 miles of distance, with steps, active calories, and floors below"],
   ["Watch your progress take shape", "Move between Week, Month, and Year history to see totals, averages, best days, streaks, and distance over time.", "/images/screens/latest/history-month.webp", "Fawnly Month history showing 77,472 total steps, a daily totals chart, goal days, daily average, best day, and distance"],
   ["Make the app feel like yours", "Choose from calm classic themes and illustrated worlds, then adjust the treatment and hero-number style for readability.", "/images/screens/latest/themes.webp", "Fawnly theme picker previewing Sheep Meadow with Clear, Fade, Wash, and Tint treatments and other illustrated themes"],
-  ["Share progress, thoughtfully", "Create polished day, week, or month cards. Route cards use a normalized silhouette instead of an Apple Maps background or raw coordinates.", "/images/screens/latest/share-card.webp", "Fawnly day share card in the Heart Bloom theme showing 4,645 steps"],
+  ["Share progress, thoughtfully", "Create polished day, week, or month cards. Route cards can show just the shape of your walk, or a map that hides where you started and finished.", "/images/screens/latest/share-card.webp", "Fawnly day share card in the Heart Bloom theme showing 4,645 steps"],
 ];
 
 export function ScreenshotStory() {

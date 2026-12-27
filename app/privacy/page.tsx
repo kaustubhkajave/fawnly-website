@@ -3,7 +3,7 @@ import { defaultSocialImage, sharedOpenGraph } from "../content/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Fawnly handles Apple Health activity, recorded outdoor activities, precise routes, widgets, Live Activities, subscriptions, and other local app data.",
+  description: "How Fawnly handles Apple Health activity, recorded outdoor activities, precise routes, photos, widgets, Live Activities, subscriptions, and other local app data.",
   alternates: { canonical: "https://getfawnly.com/privacy/" },
   openGraph: { ...sharedOpenGraph, title: "Fawnly Privacy Policy", description: "Fawnly is local-first, with no account, ads, cross-app tracking, or Fawnly cloud sync.", url: "https://getfawnly.com/privacy/", images: [defaultSocialImage] },
   twitter: { card: "summary_large_image", title: "Fawnly Privacy Policy", description: "Fawnly is local-first, with no account, ads, cross-app tracking, or Fawnly cloud sync.", images: [defaultSocialImage.url] },
@@ -14,23 +14,23 @@ export default function Privacy() {
     <main className="page"><article className="wrap legal-page prose">
       <span className="eyebrow">Local-first by design</span>
       <h1 className="display legal-title">Fawnly Privacy Policy</h1>
-      <p className="legal-updated">Last updated: November 3, 2026</p>
+      <p className="legal-updated">Last updated: December 27, 2026</p>
       <p>Fawnly is a local-first walking and activity app. It helps you view Apple Health activity, record outdoor walks and other supported activities, keep route history, use Home Screen widgets, and personalize your experience.</p>
 
       <h2>Data Stored on Your Device</h2>
       <p>Fawnly stores app data locally on your device. This may include:</p>
-      <ul><li>Step and daily activity history shown in the app</li><li>Recorded activity summaries, active-time intervals, and precise GPS route points</li><li>Your daily walking goal, distance unit, Home metric, hero font, theme, and readability preferences</li><li>Optional daily and weekly recap notification preferences</li><li>Limited local snapshots used by Home Screen widgets and Lock Screen or Dynamic Island Live Activities</li><li>Onboarding and other app settings</li><li>Legacy height, weight, or stride settings from earlier versions, if already stored</li></ul>
+      <ul><li>Step and daily activity history shown in the app</li><li>Recorded activity summaries, active-time intervals, and precise GPS route points</li><li>Your daily walking goal, distance unit, Home metric, hero font, theme, and readability preferences</li><li>Optional daily and weekly recap notification preferences</li><li>Limited local snapshots used by Home Screen and Lock Screen widgets and by Live Activities</li><li>Onboarding and other app settings</li><li>Legacy height, weight, or stride settings from earlier versions, if already stored</li></ul>
       <p>This data is used to make the app work on your device. Fawnly does not sync it to a Fawnly server.</p>
 
-      <h2>Home Screen Widgets and Live Activities</h2>
-      <p>A Home Screen widget uses a limited local snapshot in Fawnly’s private iOS App Group container. It can include the date, last-updated time, Apple Health connection state, steps, distance, active calories, floors, daily goal, and distance unit. The widget does not read Apple Health directly and does not store your name, account identifiers, routes, precise location, or subscription information.</p>
+      <h2>Widgets and Live Activities</h2>
+      <p>Home Screen and Lock Screen widgets read today’s Apple Health totals on your device, using the permission you gave Fawnly, and keep a limited local snapshot in Fawnly’s private iOS App Group container. It can include the date, last-updated time, Apple Health connection state, steps, distance, active calories, floors, daily goal, and distance unit. The snapshot stays on your device. It does not include your name, account identifiers, routes, precise location, or subscription information.</p>
       <p>During a recorded activity, Fawnly may show a Live Activity with the activity type, recording state, elapsed time, distance, and pace. It does not include route coordinates. Availability and presentation are controlled by iOS.</p>
 
       <h2>Accounts, Ads, Analytics, and Tracking</h2>
       <p>Fawnly does not require an account and does not include Fawnly cloud sync. It does not include ads or advertising trackers, does not sell your data, and does not track you across other companies’ apps or websites. The only third-party service Fawnly uses is RevenueCat, solely to manage Fawnly Plus subscriptions.</p>
 
       <h2>Apple Health on iPhone</h2>
-      <p>With permission, Fawnly reads step count, walking and running distance, active energy burned, and flights climbed from Apple Health. Flights climbed may be displayed as floors. This data is processed on your device and used only to show activity and history inside Fawnly.</p>
+      <p>With permission, Fawnly reads step count, walking and running distance, active energy burned, flights climbed, and Body Mass from Apple Health. Flights climbed may be displayed as floors. This data is processed on your device and used only to show activity and history inside Fawnly. Body Mass is used only to estimate calories for a recorded walk. Fawnly does not display or store it.</p>
       <p>If you enable <strong>Save activities to Apple Health</strong>, Fawnly can write a completed walking, hiking, or running workout and its recorded GPS route. Fawnly does not write steps, calories, or elevation. The setting is off by default, and a workout saved to Apple Health remains managed there if you delete the local Fawnly copy.</p>
       <p>If you choose <strong>Restore from Apple Health</strong>, Fawnly reads only workouts tagged as created by Fawnly and stores recovered summaries and available route points locally. Restored session steps remain unavailable because Fawnly does not write step samples. Restoration does not upload data or alter Home or History totals.</p>
       <p>Fawnly does not transmit Apple Health data to a Fawnly server or RevenueCat. You can revoke access in the Health app under Sharing → Apps → Fawnly.</p>
@@ -38,7 +38,13 @@ export default function Privacy() {
       <h2>Location and Recorded Routes</h2>
       <p>Fawnly requests location access only when you choose to start an outdoor activity. Location calculates session distance and pace, draws the route, and—when background access is granted—allows recording while the screen is locked.</p>
       <p>Recorded GPS coordinates and routes stay locally on your device. They are not uploaded to a Fawnly server or RevenueCat. If background access is not granted, Fawnly offers foreground-only recording and asks you to keep the app open. Apple Maps and iOS location services are provided by Apple under Apple’s privacy terms.</p>
-      <p>Plus route cards transform recorded points locally into a normalized route silhouette. They do not include an Apple Maps background, raw coordinates, start or finish markers, home labels, or place names. A familiar route shape can still reveal information, so review the card before sharing. It leaves your device only through the system share destination you choose.</p>
+      <p>When sharing an activity, Plus subscribers can choose Route, Stats, or Map. Route shows the outline of the whole route with no map behind it. Stats shows no route. Map shows an Apple Maps picture and hides the first and last 200 metres unless you turn on Full route. Fawnly does not add coordinates, start or finish markers, or home labels, but Apple Maps may show streets and place names, and a familiar route shape can still reveal where you walked. Review the card before sharing. It leaves your device only through the share destination you choose.</p>
+
+      <h2>Camera and Photos</h2>
+      <p>If you choose <strong>Use your photo</strong> when sharing a saved activity, you can pick a photo or take one. Picking a photo uses the iPhone’s own photo picker, which gives Fawnly only the photo you choose, so Fawnly does not ask for access to your photo library. Fawnly asks for camera access only when you tap <strong>Camera</strong>.</p>
+      <p>Your photo is used only on your device, to make the picture you share. It is not uploaded to a Fawnly server or RevenueCat, and Fawnly does not add it to your activity history. The finished picture leaves your device only when you share it.</p>
+      <p><strong>Copy sticker</strong> places a picture of your activity numbers, and your route outline if it is switched on, on your clipboard so you can paste it into another app. Fawnly does not read your clipboard. A route outline can reveal where you walked, so review the picture before sharing. You can switch the route off.</p>
+      <p>You can turn off camera access in iOS Settings → Privacy &amp; Security → Camera → Fawnly.</p>
 
       <h2>Motion & Fitness and Cadence</h2>
       <p>Fawnly may request Motion & Fitness access when you start a recorded activity, only to show optional live steps for that session. If unavailable, session steps are shown as unavailable. Paced Walk can play a metronome-style cadence beat; Fawnly does not request microphone access or record audio.</p>

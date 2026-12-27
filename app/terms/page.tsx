@@ -14,7 +14,7 @@ export default function Terms() {
     <main className="page"><article className="wrap legal-page prose">
       <span className="eyebrow">Fawnly legal</span>
       <h1 className="display legal-title">Terms of Use</h1>
-      <p className="legal-updated">Last updated: November 3, 2026</p>
+      <p className="legal-updated">Last updated: December 27, 2026</p>
       <p>These Terms govern your use of the Fawnly app. By downloading or using Fawnly, you agree to these Terms. If you do not agree, please do not use the app.</p>
 
       <h2>License</h2>
@@ -37,10 +37,10 @@ export default function Terms() {
       <h2>Recorded Activities and Location</h2>
       <p>On supported iPhones, Fawnly can record outdoor Walk, Paced Walk, Hike, and Run activities using location services. GPS accuracy, distance, route shape, and pace may vary due to signal quality, surroundings, device settings, and interruptions. Background recording depends on available permissions and device capabilities.</p>
       <p>Recorded activities and precise routes stay local. If you enable Apple Health saving, Fawnly may save a completed workout and route, but not recorded steps, calories, or elevation. Deleting a local activity does not delete its Apple Health workout.</p>
-      <p>A route share card uses a normalized silhouette without an Apple Maps background, raw coordinates, start or finish markers, home labels, or place names. A recognizable route shape may still reveal where you travelled. Review the card before sharing.</p>
+      <p>A route share card can show the outline of your route with no map, or an Apple Maps picture that hides the first and last 200 metres unless you choose the full route. Fawnly does not add coordinates, start or finish markers, or home labels. A map or a recognizable route shape may still reveal where you travelled. Review the card before sharing.</p>
 
       <h2>Widgets and Live Activities</h2>
-      <p>Home Screen widgets display the latest local snapshot written by Fawnly and do not read Apple Health directly. iOS controls refresh timing. On supported iPhones, a recording may appear as a Live Activity; availability, presentation, and updates are controlled by iOS.</p>
+      <p>Home Screen and Lock Screen widgets read today’s Apple Health totals on your device, using the permission you gave Fawnly. iOS controls refresh timing. On supported iPhones, a recording may appear as a Live Activity; availability, presentation, and updates are controlled by iOS.</p>
 
       <h2>Safe Use</h2>
       <p>Use Fawnly only when safe. Stay aware of traffic, terrain, weather, local rules, and your physical limits. Do not interact with the app while driving or when device attention could create a hazard.</p>
