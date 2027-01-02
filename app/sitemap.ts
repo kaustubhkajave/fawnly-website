@@ -4,9 +4,10 @@ import { blogPosts } from "./content/blogPosts";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const latestPost = blogPosts.map((post) => post.dateModified).sort().at(-1)!;
   const pages = [
-    { path: "", lastModified: "2026-11-03" },
-    { path: "blog", lastModified: "2026-10-05" },
+    { path: "", lastModified: latestPost },
+    { path: "blog", lastModified: latestPost },
     ...blogPosts.map((post) => ({ path: "blog/" + post.slug, lastModified: post.dateModified })),
     { path: "download", lastModified: "2026-10-22" },
     { path: "support", lastModified: "2026-11-03" },

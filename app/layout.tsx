@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   keywords: ["step tracker for iPhone", "walking tracker app", "Apple Health step tracker", "walk recording app", "daily step goal app", "walking progress tracker", "pedometer", "private route tracker"],
   category: "health and fitness",
   applicationName: "Fawnly",
+  itunes: { appId: "6783288513" },
   alternates: { canonical: "https://getfawnly.com/" },
   openGraph: { ...sharedOpenGraph, title: "Fawnly — Calm Walking & Step Tracker for iPhone", description: "See your Apple Health activity, record outdoor walks, keep private routes, and follow richer progress in a calm, local-first app.", url: "https://getfawnly.com/", images: [defaultSocialImage] },
   twitter: { card: "summary_large_image", title: "Fawnly — Calm Walking & Step Tracker for iPhone", description: "Walk gently. Track beautifully—with Apple Health activity, outdoor recordings, private routes, widgets, and expressive themes.", images: [defaultSocialImage.url] },

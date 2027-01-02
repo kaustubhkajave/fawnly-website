@@ -15,3 +15,8 @@ export const APP_STORE_URL = "https://apps.apple.com/app/fawnly-step-tracker/id6
 export const DEVELOPER_URL = "https://apps.apple.com/developer/kaustubh-kajave/id6783288515";
 export const CONTACT_EMAIL = "fawnlyapp@outlook.com";
 export const MIN_IOS = "16.4";
+
+// Campaign link (pt = provider token). Installs show up by `ct` in App Store Connect → App Analytics → Campaigns.
+// No country in the path: a /in/ or /us/ link sends everyone else to the wrong storefront.
+export const appStoreLink = (campaign: string) =>
+  `https://apps.apple.com/app/apple-store/id6783288513?pt=129073783&ct=${campaign}&mt=8`;

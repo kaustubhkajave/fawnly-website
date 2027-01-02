@@ -53,13 +53,13 @@ The root custom domain is preserved by `public/CNAME`, and `public/.nojekyll` pr
 
 ## Adding blog posts
 
-Blog metadata is defined in `app/content/blogPosts.ts` in newest-first order and feeds the homepage preview, blog index, static post routes, metadata, sitemap, and BlogPosting structured data. Add each post there, include its semantic article content under `app/blog/[slug]/page.tsx`, and map its slug to the article in that page’s route switch. Give each post a 1200×630 PNG `socialImage` in `public/images/blog/`, and use trailing slashes in internal links (for example `/blog/`) so they don’t redirect.
+Blog metadata is defined in `app/content/blogPosts.ts` in newest-first order and feeds the homepage preview, blog index, static post routes, metadata, sitemap, and BlogPosting structured data. Add each post there, write its article in `app/blog/articles/` using `ArticleShell`, and map its slug to the article in the route switch in `app/blog/[slug]/page.tsx`. Give it three `related` slugs. Give each post a 1200×630 PNG `socialImage` in `public/images/blog/` (add it to `scripts/social-cards.mjs` and run `node scripts/social-cards.mjs`), and use trailing slashes in internal links (for example `/blog/`) so they don’t redirect.
 
 ## Notes
 
 - Privacy, Support, and Terms reflect the July 22, 2026 source documents, with Android references removed on November 3, 2026 (no Android release), and widgets, Body Mass, map cards, camera and photos updated on December 27, 2026. Keep them synchronized with the app and store listing when behavior changes.
 - Production URLs, canonical metadata, sitemap entries, and `public/CNAME` use `https://getfawnly.com`.
-- The App Store CTA points to the India App Store URL supplied for Fawnly.
+- App Store buttons use `appStoreLink(campaign)` from `app/content/site.ts`: no country in the URL, and a `ct` tag per page so App Store Connect shows which page brought an install. Each blog post has its own `campaign`.
 
 ## AI assistants and search
 

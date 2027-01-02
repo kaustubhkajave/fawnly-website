@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { PhoneMockup } from "../components/PhoneMockup";
-import { defaultSocialImage, sharedOpenGraph } from "../content/site";
+import { appStoreLink, defaultSocialImage, sharedOpenGraph } from "../content/site";
 import { CampaignLinks } from "./CampaignLinks";
 
-// Campaign link (pt = provider token): installs show up by `ct` in App Store Connect → App Analytics.
 // CampaignLinks swaps `ct` for the page's ?src= value, e.g. /download/?src=tiktok-bio.
-const appStoreUrl = "https://apps.apple.com/app/apple-store/id6783288513?pt=129073783&ct=download-page&mt=8";
+const appStoreUrl = appStoreLink("download-page");
 
 const description = "Get Fawnly on the App Store. A calm step tracker for iPhone: Apple Health activity, outdoor walk recording, private routes, widgets, and themes.";
 

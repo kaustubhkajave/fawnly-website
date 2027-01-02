@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { appStoreLink } from "../content/site";
 
 export function Footer() {
   return (
@@ -10,7 +11,7 @@ export function Footer() {
             <p className="muted footer-tagline">Walk gently. Track beautifully.</p>
           </div>
           <div className="footer-links">
-            <a href="https://apps.apple.com/in/app/fawnly/id6783288513">App Store ↗</a>
+            <a href={appStoreLink("site-footer")}>App Store ↗</a>
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms</a>
             <a href="/support/">Support</a>

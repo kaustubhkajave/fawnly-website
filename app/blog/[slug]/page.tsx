@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AppStoreButton } from "../../components/AppStoreButton";
-import { BlogArticleCard } from "../../components/BlogArticleCard";
 import { PhoneMockup } from "../../components/PhoneMockup";
 import { blogPosts, blogPostsBySlug, type BlogPost } from "../../content/blogPosts";
 import { SITE_URL } from "../../content/site";
+import { FitnessAppStepsArticle } from "../articles/FitnessAppSteps";
+import { LockScreenStepsArticle } from "../articles/LockScreenSteps";
+import { PhoneOffStepsArticle } from "../articles/PhoneOffSteps";
+import { StepAccuracyArticle } from "../articles/StepAccuracy";
+import { BlogStructuredData, DownloadCallout, PostDate, RelatedPosts } from "../shared";
 
 export function generateStaticParams() {
   return blogPosts.map(({ slug }) => ({ slug }));
@@ -45,72 +49,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-function DownloadCallout({ final = false }: { final?: boolean }) {
-  return (
-    <aside className={"blog-cta" + (final ? " blog-cta-final" : "")} aria-label="Download Fawnly">
-      <div>
-        <span className="eyebrow">Walk gently. Track beautifully.</span>
-        <h2>{final ? "Make your daily steps feel more personal." : "Want a calmer view of your steps?"}</h2>
-        <p>{final
-          ? "Fawnly turns Apple Health activity into a beautiful daily rhythm with goals, history, widgets, themes, and thoughtful sharing."
-          : "Fawnly gives your Apple Health steps a focused home with daily goals, clear progress, and a design made for everyday walking."}</p>
-      </div>
-      <AppStoreButton />
-    </aside>
-  );
-}
-
-function BlogStructuredData({ post }: { post: BlogPost }) {
-  const canonical = SITE_URL + "/blog/" + post.slug + "/";
-  const articleData = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    image: [SITE_URL + post.socialImage, SITE_URL + post.image],
-    datePublished: post.datePublished,
-    dateModified: post.dateModified,
-    inLanguage: "en",
-    keywords: post.tags.join(", "),
-    author: { "@type": "Organization", name: post.author, url: SITE_URL },
-    publisher: {
-      "@type": "Organization",
-      "@id": SITE_URL + "/#organization",
-      name: "Fawnly",
-      url: SITE_URL,
-      logo: { "@type": "ImageObject", url: SITE_URL + "/images/app-icon.png" },
-    },
-    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-  };
-  const breadcrumbData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
-      { "@type": "ListItem", position: 2, name: "Blog", item: SITE_URL + "/blog/" },
-      { "@type": "ListItem", position: 3, name: post.title, item: canonical },
-    ],
-  };
-
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }} />
-    </>
-  );
-}
-
-function RelatedPosts({ slug }: { slug: string }) {
-  const related = blogPosts.filter((post) => post.slug !== slug).slice(0, 3);
-
-  return (
-    <section className="post blog-post related-posts" aria-labelledby="related-posts-title">
-      <h2 id="related-posts-title" className="eyebrow">Keep reading</h2>
-      <div className="blog-grid">{related.map((post) => <BlogArticleCard key={post.slug} post={post} />)}</div>
-    </section>
-  );
-}
-
 function TrackStepsWithoutWatchArticle() {
   const post = blogPostsBySlug["how-to-track-steps-on-iphone-without-apple-watch"];
 
@@ -122,7 +60,7 @@ function TrackStepsWithoutWatchArticle() {
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">iPhone step tracking</span>
           </nav>
           <div className="post-meta">
-            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><time dateTime={post.datePublished}>{post.displayDate}</time><span aria-hidden="true">&middot;</span><span>8 min read</span>
+            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><PostDate post={post} /><span aria-hidden="true">&middot;</span><span>8 min read</span>
           </div>
           <h1 className="display post-title">{post.title}</h1>
           <p className="post-deck">{post.description}</p>
@@ -132,7 +70,7 @@ function TrackStepsWithoutWatchArticle() {
             <p><strong>Yes. Your iPhone can count your steps without an Apple Watch.</strong> Its built-in motion sensors collect walking data while you carry the phone, and the Health app stores that information for you to review. An Apple Watch can add another data source, but it is not required for basic iPhone step tracking.</p>
           </div>
 
-          <DownloadCallout />
+          <DownloadCallout post={post} />
 
           <div className="post-cover">
             <PhoneMockup priority src={post.image} alt={post.imageAlt} />
@@ -169,6 +107,9 @@ function TrackStepsWithoutWatchArticle() {
             </ul>
             <p>Remember that a phone-based step count is a practical wellness estimate, not a laboratory measurement. How and where you carry your iPhone can affect what its sensors detect.</p>
 
+            <h2 id="fitness-app">Does the Fitness app track steps without an Apple Watch?</h2>
+            <p>Yes. On an iPhone without a watch, Apple’s Fitness app shows your step count, step distance, and the red Move ring. The Exercise and Stand rings need an Apple Watch. The Move ring measures estimated active calories rather than steps, so it can look nearly empty on a day when Health shows plenty of walking. If Fitness shows no steps at all, work through our <a href="/blog/fitness-app-not-tracking-steps-without-apple-watch/">Fitness app fixes for iPhone-only users</a>.</p>
+
             <h2>Apple Health or a dedicated step tracker?</h2>
             <p>Apple Health is the underlying home for a wide range of health information. It is useful when you want to inspect categories, sources, trends, and detailed records. A dedicated step tracker can make one small part of that information easier to understand every day.</p>
             <p>The best choice depends on what helps you stay consistent. If you only want to check a number occasionally, the Health app may be enough. If you prefer a focused dashboard, a visible daily goal, faster history, widgets, or a more personal look, a step tracker can create a gentler routine around the same Apple Health data.</p>
@@ -179,7 +120,7 @@ function TrackStepsWithoutWatchArticle() {
             <p>Fawnly does not require an account and does not include Fawnly cloud sync. Your activity views, settings, and recorded route history stay local to your device. You can read the details in the <a href="/privacy/">Fawnly Privacy Policy</a>.</p>
           </div>
 
-          <DownloadCallout />
+          <DownloadCallout post={post} />
 
           <div className="prose blog-prose">
             <h2>Does step tracking on iPhone need GPS?</h2>
@@ -204,19 +145,22 @@ function TrackStepsWithoutWatchArticle() {
             <p>No. Fawnly does not write step samples, calories, or elevation to Apple Health. It reads the supported values you permit and presents them in the app. A completed recorded workout and route can be saved only if you enable that separate option.</p>
 
             <h3>Is an iPhone step count perfectly accurate?</h3>
-            <p>No consumer step counter is perfect. Results can vary with your device, movement, and how you carry the phone. Treat the total as a useful way to notice patterns over time, not as medical or diagnostic information.</p>
+            <p>No consumer step counter is perfect. Results can vary with your device, movement, and how you carry the phone. Treat the total as a useful way to notice patterns over time, not as medical or diagnostic information. We looked at the research in <a href="/blog/how-accurate-is-iphone-step-counter/">how accurate iPhone step counting is without a watch</a>.</p>
+
+            <h3>Does my iPhone count steps when it’s locked or dead?</h3>
+            <p>Locked, yes. Dead or switched off, don’t rely on it. Here’s <a href="/blog/does-iphone-count-steps-when-dead/">what happens in each case</a>.</p>
           </div>
 
-          <DownloadCallout final />
+          <DownloadCallout post={post} final />
         </article>
-        <RelatedPosts slug={post.slug} />
+        <RelatedPosts post={post} />
       </main>
       <BlogStructuredData post={post} />
     </>
   );
 }
 
-function WidgetDownloadCallout({ final = false }: { final?: boolean }) {
+function WidgetDownloadCallout({ post, final = false }: { post: BlogPost; final?: boolean }) {
   return (
     <aside className={"blog-cta" + (final ? " blog-cta-final" : "")} aria-label="Get Fawnly’s free step widget">
       <div>
@@ -224,7 +168,7 @@ function WidgetDownloadCallout({ final = false }: { final?: boolean }) {
         <h2>{final ? "Keep your next small win in sight." : "Your daily steps, a glance away."}</h2>
         <p>See today’s steps and goal progress with Fawnly. Download the app, connect Apple Health, and add your widget. No account required; no Plus subscription needed for Home Screen widgets.</p>
       </div>
-      <AppStoreButton />
+      <AppStoreButton campaign={post.campaign} />
     </aside>
   );
 }
@@ -240,7 +184,7 @@ function HomeScreenStepsArticle() {
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Home Screen steps</span>
           </nav>
           <div className="post-meta">
-            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><time dateTime={post.datePublished}>{post.displayDate}</time><span aria-hidden="true">&middot;</span><span>5 min read</span>
+            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><PostDate post={post} /><span aria-hidden="true">&middot;</span><span>5 min read</span>
           </div>
           <h1 className="display post-title">{post.title}</h1>
           <p className="post-deck">See how your day is moving without opening an app every time. Here’s how to put your steps and daily goal progress on your iPhone Home Screen with Fawnly.</p>
@@ -250,7 +194,7 @@ function HomeScreenStepsArticle() {
             <p><strong>Use a step-count widget such as Fawnly’s free Today widget.</strong> Install and open Fawnly, allow it to read Steps from Apple Health, then touch and hold an empty part of your Home Screen. Choose Edit → Add Widget, search for Fawnly, and add the Today widget.</p>
           </div>
 
-          <WidgetDownloadCallout />
+          <WidgetDownloadCallout post={post} />
 
           <div className="prose blog-prose">
             <p>A step total is easier to notice when it’s beside the apps you already use. You might glance at it before lunch, after a walk, or at the end of the day. It’s a small way to keep your progress visible without making walking another task to manage.</p>
@@ -294,7 +238,7 @@ function HomeScreenStepsArticle() {
           <div className="prose blog-prose">
             <h2 id="troubleshooting">If your step widget is missing or not updating</h2>
             <h3>Fawnly doesn’t appear in the widget gallery</h3>
-            <p>Make sure Fawnly has finished installing, then open it and complete setup before checking the gallery again. If it still doesn’t appear, check the App Store for an update and try restarting your iPhone.</p>
+            <p>Fawnly’s widgets need iOS 17 or later, so check <strong>Settings → General → About</strong> first. Then make sure Fawnly has finished installing, then open it and complete setup before checking the gallery again. If it still doesn’t appear, check the App Store for an update and try restarting your iPhone.</p>
 
             <h3>The widget is blank or shows no steps</h3>
             <p>First check whether Apple Health has steps for today. If it does, review Fawnly’s Steps permission using the path above, then reopen Fawnly. If Health itself has no steps, check Fitness Tracking under <strong>Settings → Privacy &amp; Security → Motion &amp; Fitness</strong>, and remember to carry your phone while walking.</p>
@@ -313,12 +257,12 @@ function HomeScreenStepsArticle() {
             <p>No. Viewing Apple Health steps doesn’t require Fawnly to use GPS. Location is requested separately when you choose to record an outdoor activity. See our <a href="/privacy/">Privacy Policy</a> for details.</p>
 
             <h3>Is this the same as a Lock Screen widget?</h3>
-            <p>No. These instructions add a widget beside your app icons on the Home Screen. Fawnly’s Live Activity during an outdoor recording is a separate feature; it isn’t an always-visible daily step widget on the Lock Screen.</p>
+            <p>No. These instructions add a widget beside your app icons. Fawnly also has free Lock Screen widgets, which you add from the Lock Screen’s Customize screen. Follow our guide to <a href="/blog/how-to-show-steps-on-iphone-lock-screen/">showing your steps on the Lock Screen</a>.</p>
           </div>
 
-          <WidgetDownloadCallout final />
+          <WidgetDownloadCallout post={post} final />
         </article>
-        <RelatedPosts slug={post.slug} />
+        <RelatedPosts post={post} />
       </main>
       <BlogStructuredData post={post} />
     </>
@@ -336,7 +280,7 @@ function NotCountingStepsArticle() {
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Step count fixes</span>
           </nav>
           <div className="post-meta">
-            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><time dateTime={post.datePublished}>{post.displayDate}</time><span aria-hidden="true">&middot;</span><span>6 min read</span>
+            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><PostDate post={post} /><span aria-hidden="true">&middot;</span><span>6 min read</span>
           </div>
           <h1 className="display post-title">{post.title}</h1>
           <p className="post-deck">If your step count is stuck, missing, or lower than you expected, the cause is usually a setting, a permission, or where your phone was during the day. Work through these checks in order.</p>
@@ -346,6 +290,8 @@ function NotCountingStepsArticle() {
             <p><strong>Start with Settings → Privacy &amp; Security → Motion &amp; Fitness and make sure Fitness Tracking is on.</strong> Then open the Health app, go to Steps, and check Data Sources &amp; Access to confirm your iPhone is recording. If Health shows your steps but another app doesn’t, that app needs permission to read Steps.</p>
           </div>
 
+          <DownloadCallout post={post} eyebrow="Free for iPhone" title="Know right away when steps go missing." body="Fawnly shows today’s Apple Health steps on your Home Screen and Lock Screen, and tells you when it can’t read them instead of showing a misleading zero. No account, no ads." />
+
           <div className="prose blog-prose">
             <h2 id="where-steps-are-missing">First, find out where the steps are missing</h2>
             <p>Two different problems can look the same. Either your iPhone isn’t recording steps at all, or it is recording them and an app or widget isn’t showing them yet. Checking Apple Health first tells you which one you have.</p>
@@ -353,6 +299,7 @@ function NotCountingStepsArticle() {
             <ul>
               <li><strong>Health is missing steps too:</strong> start with fixes 1 to 5 below.</li>
               <li><strong>Health has steps, but another app or widget doesn’t:</strong> skip to fixes 6 to 9.</li>
+              <li><strong>Only Apple’s Fitness app looks wrong, and you don’t wear a watch:</strong> see our guide to the <a href="/blog/fitness-app-not-tracking-steps-without-apple-watch/">Fitness app not tracking steps without an Apple Watch</a>.</li>
             </ul>
 
             <h2 id="health-missing-steps">If Apple Health is missing steps</h2>
@@ -373,7 +320,7 @@ function NotCountingStepsArticle() {
             <p>Steps from an Apple Watch sync to Health on your iPhone. If watch steps are missing, make sure Bluetooth is on and the watch is paired and nearby, then give it a few minutes to sync. You don’t need a watch for step counting at all; our guide to <a href="/blog/how-to-track-steps-on-iphone-without-apple-watch/">tracking steps without an Apple Watch</a> explains how the iPhone does it alone.</p>
           </div>
 
-          <DownloadCallout />
+          <DownloadCallout post={post} />
 
           <div className="prose blog-prose">
             <h2 id="app-missing-steps">If Health has steps but your app or widget doesn’t</h2>
@@ -397,7 +344,7 @@ function NotCountingStepsArticle() {
               <li>You took short, shuffling steps around the house or office.</li>
               <li>You cycled, swam, or did other exercise that doesn’t involve steps.</li>
             </ul>
-            <p>Small differences between devices and apps are normal. Look for patterns over days and weeks rather than worrying about a single total.</p>
+            <p>Small differences between devices and apps are normal; here is <a href="/blog/how-accurate-is-iphone-step-counter/">how accurate iPhone step counting is</a> in published research. Look for patterns over days and weeks rather than worrying about a single total.</p>
           </div>
 
           <figure className="blog-app-figure">
@@ -419,6 +366,9 @@ function NotCountingStepsArticle() {
             <h3>Why does another app show a different step count than Health?</h3>
             <p>Apps can combine sources differently or update at different times. Apple Health uses your source priority to avoid counting the same steps twice. Apps that read Health’s combined total, like Fawnly, should match it once they refresh.</p>
 
+            <h3>Does my iPhone count steps when it’s dead or switched off?</h3>
+            <p>Don’t count on it. See <a href="/blog/does-iphone-count-steps-when-dead/">what happens to your steps when your iPhone is off</a>, locked, or in Airplane Mode.</p>
+
             <h3>Can I add missing steps manually?</h3>
             <p>Yes. In Health, open Steps and tap <strong>Add Data</strong>. Health labels manually entered data, and by default it takes priority over data recorded by your devices.</p>
 
@@ -426,9 +376,9 @@ function NotCountingStepsArticle() {
             <p>No. Your iPhone counts steps on its own while you carry it. An Apple Watch is an extra source, not a requirement.</p>
           </div>
 
-          <DownloadCallout final />
+          <DownloadCallout post={post} final />
         </article>
-        <RelatedPosts slug={post.slug} />
+        <RelatedPosts post={post} />
       </main>
       <BlogStructuredData post={post} />
     </>
@@ -446,7 +396,7 @@ function StepsADayArticle() {
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Daily step goals</span>
           </nav>
           <div className="post-meta">
-            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><time dateTime={post.datePublished}>{post.displayDate}</time><span aria-hidden="true">&middot;</span><span>6 min read</span>
+            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><PostDate post={post} /><span aria-hidden="true">&middot;</span><span>6 min read</span>
           </div>
           <h1 className="display post-title">{post.title}</h1>
           <p className="post-deck">Ten thousand steps is the number everyone knows, but it didn’t come from a study. Here’s what larger research now suggests, and how to turn it into a goal that fits your week.</p>
@@ -473,7 +423,7 @@ function StepsADayArticle() {
             <p>These are observational studies. They show that people who walk more tend to have better health outcomes, not proof that steps alone cause the difference. Still, the same pattern shows up across many groups of people, and it points the same way: more movement helps, and you don’t need an extreme number to benefit.</p>
           </div>
 
-          <DownloadCallout />
+          <DownloadCallout post={post} />
 
           <div className="prose blog-prose">
             <h2 id="how-many">So how many steps should you aim for?</h2>
@@ -529,9 +479,9 @@ function StepsADayArticle() {
             <p>This article is general information, not medical advice.</p>
           </div>
 
-          <DownloadCallout final />
+          <DownloadCallout post={post} final />
         </article>
-        <RelatedPosts slug={post.slug} />
+        <RelatedPosts post={post} />
       </main>
       <BlogStructuredData post={post} />
     </>
@@ -549,7 +499,7 @@ function RecordWalkArticle() {
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Walk recording</span>
           </nav>
           <div className="post-meta">
-            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><time dateTime={post.datePublished}>{post.displayDate}</time><span aria-hidden="true">&middot;</span><span>5 min read</span>
+            <span>By {post.author}</span><span aria-hidden="true">&middot;</span><PostDate post={post} /><span aria-hidden="true">&middot;</span><span>5 min read</span>
           </div>
           <h1 className="display post-title">{post.title}</h1>
           <p className="post-deck">Daily steps tell you how much you moved. Recording a walk shows the rest: distance, pace, time, and the route you took. Here’s how to record one on iPhone with Fawnly and keep the route to yourself.</p>
@@ -559,7 +509,7 @@ function RecordWalkArticle() {
             <p><strong>Open Fawnly, go to Activities, and choose Walk.</strong> Allow location access when asked, then tap Start activity. Fawnly shows time, GPS distance, pace, and your route on a map, with Pause, Resume, and Finish controls. Walk recording is free and doesn’t need an Apple Watch.</p>
           </div>
 
-          <DownloadCallout />
+          <DownloadCallout post={post} />
 
           <div className="post-cover">
             <PhoneMockup priority width={1310} height={2710} src={post.image} alt={post.imageAlt} />
@@ -616,9 +566,9 @@ function RecordWalkArticle() {
             <p>Only if you turn on Save activities to Apple Health. Fawnly then saves the completed workout and its route. Your daily steps in Health are recorded by your iPhone either way.</p>
           </div>
 
-          <DownloadCallout final />
+          <DownloadCallout post={post} final />
         </article>
-        <RelatedPosts slug={post.slug} />
+        <RelatedPosts post={post} />
       </main>
       <BlogStructuredData post={post} />
     </>
@@ -628,6 +578,14 @@ function RecordWalkArticle() {
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   switch (slug) {
+    case "fitness-app-not-tracking-steps-without-apple-watch":
+      return <FitnessAppStepsArticle />;
+    case "how-accurate-is-iphone-step-counter":
+      return <StepAccuracyArticle />;
+    case "does-iphone-count-steps-when-dead":
+      return <PhoneOffStepsArticle />;
+    case "how-to-show-steps-on-iphone-lock-screen":
+      return <LockScreenStepsArticle />;
     case "iphone-not-counting-steps":
       return <NotCountingStepsArticle />;
     case "how-many-steps-a-day":
