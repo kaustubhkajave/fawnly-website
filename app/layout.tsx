@@ -19,15 +19,15 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://getfawnly.com"),
-  title: { default: "Fawnly — Calm Walking & Step Tracker for iPhone", template: "%s — Fawnly" },
-  description: "Fawnly is a calm, local-first walking and step tracker for iPhone with Apple Health activity, outdoor walk recording, private routes, widgets, goals, history, share cards, and beautiful themes.",
-  keywords: ["step tracker for iPhone", "walking tracker app", "Apple Health step tracker", "walk recording app", "daily step goal app", "walking progress tracker", "pedometer", "private route tracker"],
+  title: { default: "Fawnly — Calm Step Counter & Walking App for iPhone", template: "%s — Fawnly" },
+  description: "Fawnly is a free step counter for iPhone with cute themes, widgets, and a daily goal. See your Apple Health steps and record walks. No ads, no account, no watch.",
+  keywords: ["step counter for iPhone", "step tracker for iPhone", "walking tracker app", "Apple Health step tracker", "walk recording app", "daily step goal app", "walking progress tracker", "pedometer", "private route tracker"],
   category: "health and fitness",
   applicationName: "Fawnly",
   itunes: { appId: "6783288513" },
   alternates: { canonical: "https://getfawnly.com/" },
-  openGraph: { ...sharedOpenGraph, title: "Fawnly — Calm Walking & Step Tracker for iPhone", description: "See your Apple Health activity, record outdoor walks, keep private routes, and follow richer progress in a calm, local-first app.", url: "https://getfawnly.com/", images: [defaultSocialImage] },
-  twitter: { card: "summary_large_image", title: "Fawnly — Calm Walking & Step Tracker for iPhone", description: "Walk gently. Track beautifully—with Apple Health activity, outdoor recordings, private routes, widgets, and expressive themes.", images: [defaultSocialImage.url] },
+  openGraph: { ...sharedOpenGraph, title: "Fawnly — Calm Step Counter & Walking App for iPhone", description: "See your Apple Health activity, record outdoor walks, keep private routes, and follow richer progress in a calm, local-first app.", url: "https://getfawnly.com/", images: [defaultSocialImage] },
+  twitter: { card: "summary_large_image", title: "Fawnly — Calm Step Counter & Walking App for iPhone", description: "Walk gently. Track beautifully—with Apple Health activity, outdoor recordings, private routes, widgets, and expressive themes.", images: [defaultSocialImage.url] },
   verification: { other: { "p:domain_verify": "8cd647c51712e98c3dd5c28f6f7349df" } },
   appleWebApp: { capable: true, title: "Fawnly", statusBarStyle: "default" },
   icons: {

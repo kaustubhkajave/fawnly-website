@@ -12,6 +12,7 @@ export function Footer() {
           </div>
           <div className="footer-links">
             <a href={appStoreLink("site-footer")}>App Store ↗</a>
+            <a href="/cute-step-counter/">Cute step counter</a>
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms</a>
             <a href="/support/">Support</a>

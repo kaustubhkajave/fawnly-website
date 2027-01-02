@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PhoneMockup } from "./PhoneMockup";
 import { AppStoreButton } from "./AppStoreButton";
 import { faqItems } from "../content/faqs";
+import { themes } from "../content/themes";
 
 export function HeroScene() {
   const ref = useRef<HTMLDivElement>(null);
@@ -111,7 +112,7 @@ const features = [
   ["03", "Outdoor activity recording", "Record a Walk with active time, GPS distance, pace, and an Apple Maps route. Saved walks show the shape of your route, and you can filter and sort them."],
   ["04", "Widgets & Live Activities", "Keep today’s progress on your Home Screen, let a little fawn walk across your Lock Screen, and follow recordings in the Dynamic Island."],
   ["05", "Private route history", "Recorded activities and precise route points stay local. Restore eligible Fawnly workouts you previously saved to Apple Health."],
-  ["06", "Themes & hero fonts", "Walk with a clay fawn for free, or pick a fluffy calf, a red panda, a frog, or a pixel-art night. Calm color themes are here too."],
+  ["06", "Themes & hero fonts", "Walk with a clay fawn for free, or pick a sleepy cat, a baby axolotl, a red panda, or a pixel-art night. Calm color themes are here too."],
   ["07", "Beautiful share cards", "Turn a day, week, month, or recorded route into a thoughtful card, or put a saved walk’s numbers on your own photo."],
   ["08", "Flexible settings", "Set your step goal, choose miles or kilometres, switch your Home metric, and control optional reminders."],
 ];
@@ -159,8 +160,8 @@ export function ScreenshotStory() {
   );
 }
 
-// Pictures in public/images/themes and public/images/widgets, named after the theme.
-const themes = [
+// Pictures in public/images/widgets, named after the theme.
+const themedWidgets = [
   ["clay-trail", "Clay Trail"],
   ["woolly-skies", "Woolly Skies"],
   ["moonlit-ridge", "Moonlit Ridge"],
@@ -177,9 +178,10 @@ export function Themes() {
           <div><span className="eyebrow themes-eyebrow">Calm or illustrated</span><h2 className="h2">A little color<br /><span className="serif">goes a long way.</span></h2></div>
           <p className="muted">Clay, plush, pixels, or paint: each world has its own little walker, its own chart bars, and artwork that gently moves. Clay Trail is free. With Fawnly Plus, your Home Screen widget wears the same theme.</p>
         </div>
-        <div className="theme-grid">{themes.map(([file, name]) => <div className="theme" key={file}><img src={`/images/themes/${file}.webp`} loading="lazy" decoding="async" alt="" /><span>{name}{file === "clay-trail" ? <em>Free</em> : null}</span></div>)}</div>
+        <div className="theme-grid">{themes.map(({ file, name }) => <div className="theme" key={file}><img src={`/images/themes/${file}.webp`} loading="lazy" decoding="async" alt="" /><span>{name}{file === "clay-trail" ? <em>Free</em> : null}</span></div>)}</div>
+        <a className="themes-link" href="/cute-step-counter/">Meet the characters in our cute step counter</a>
         <div className="widget-showcase" aria-label="Fawnly themed Home Screen widgets">
-          {themes.map(([file, name]) => <img key={file} src={`/images/widgets/${file}-520w.webp`} srcSet={`/images/widgets/${file}-520w.webp 520w, /images/widgets/${file}.webp 1014w`} sizes="(max-width: 850px) 46vw, 340px" width={1014} height={474} loading="lazy" decoding="async" alt={`Fawnly medium Home Screen widget in the ${name} theme showing today’s steps, goal progress, distance, calories, and floors`} />)}
+          {themedWidgets.map(([file, name]) => <img key={file} src={`/images/widgets/${file}-520w.webp`} srcSet={`/images/widgets/${file}-520w.webp 520w, /images/widgets/${file}.webp 1014w`} sizes="(max-width: 850px) 46vw, 340px" width={1014} height={474} loading="lazy" decoding="async" alt={`Fawnly medium Home Screen widget in the ${name} theme showing today’s steps, goal progress, distance, calories, and floors`} />)}
         </div>
         <p className="widget-note">Clay Trail is free. Other illustrated themes and all themed widgets come with Fawnly Plus.</p>
       </div>
@@ -220,6 +222,6 @@ export function Plus() {
 
 export function FAQ() {
   return (
-    <section className="section"><div className="wrap faq-grid"><div><span className="eyebrow">A few gentle answers</span><h2 className="h2">Questions,<br /><span className="serif">answered.</span></h2><p className="faq-about"><strong>About Fawnly:</strong> Fawnly is a free, calm step tracker and walking app for iPhone (iOS 16.4 or later). It reads your steps from Apple Health, records outdoor walks with private routes, and adds Home Screen and Lock Screen widgets. No account, no ads, no tracking. An optional Fawnly Plus subscription adds themes, longer history, and more activity types.</p></div><div className="faq">{faqItems.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+    <section className="section"><div className="wrap faq-grid"><div><span className="eyebrow">A few gentle answers</span><h2 className="h2">Questions,<br /><span className="serif">answered.</span></h2><p className="faq-about"><strong>About Fawnly:</strong> Fawnly is a free, calm step counter and walking app for iPhone (iOS 16.4 or later). It reads your steps from Apple Health, records outdoor walks with private routes, and adds Home Screen and Lock Screen widgets. No account, no ads, no tracking. An optional Fawnly Plus subscription adds themes, longer history, and more activity types.</p></div><div className="faq">{faqItems.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
   );
 }

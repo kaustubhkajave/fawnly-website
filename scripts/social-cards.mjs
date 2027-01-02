@@ -11,12 +11,13 @@ const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application
 const images = path.resolve("public/images");
 const file = (name) => pathToFileURL(path.join(images, name)).href;
 
-// name: [title, subtitle, picture]; a picture in lock/ is drawn as a wide card, anything else as a phone.
+// name: [title, subtitle, picture]; a list of pictures becomes a grid, a picture in lock/ is drawn as a wide card, anything else as a phone.
 const cards = {
   "fitness-app-steps": ["Fitness app not<br>tracking steps?", "Six fixes for iPhone<br>without an Apple Watch.", "screens/latest/home-clay-trail-640w.webp"],
   "iphone-step-accuracy": ["How accurate are<br>iPhone steps?", "What a study measured,<br>and how to test yours.", "screens/latest/history-week-640w.webp"],
   "iphone-steps-when-dead": ["Does a dead iPhone<br>count steps?", "Dead, off, locked, or in<br>Airplane Mode.", "screens/latest/home-moonlit-ridge-640w.webp"],
   "iphone-lock-screen-steps": ["Steps on your<br>Lock Screen", "Add a free iPhone<br>widget in a minute.", "lock/walking.webp"],
+  "cute-step-counter": ["A cute step<br>counter for iPhone", "Free, with no ads<br>and no account.", ["clay-trail", "catnap-moon", "toadstool-stroll", "bubble-drift"].map((name) => `themes/${name}.webp`)],
 };
 
 const html = ([title, subtitle, picture]) => `<!doctype html><meta charset="utf-8">
@@ -34,11 +35,13 @@ const html = ([title, subtitle, picture]) => `<!doctype html><meta charset="utf-
   .site { left: 72px; top: 560px; color: #5b6e65; font-size: 20px; font-weight: 600 }
   .phone { left: 836px; top: 66px; width: 288px; filter: drop-shadow(0 24px 40px #123a2040) }
   .lock { left: 640px; top: 180px; width: 515px; border-radius: 30px; box-shadow: 0 24px 50px #123a2040 }
+  .tiles { left: 690px; top: 75px; display: grid; grid-template-columns: 224px 224px; gap: 16px }
+  .tiles img { width: 224px; height: 232px; object-fit: cover; border-radius: 30px }
 </style>
 <div class="big"></div><div class="small"></div>
 <div class="brand"><img src="${file("app-icon.png")}">Fawnly</div>
 <div class="eyebrow">THE IPHONE WALKING GUIDE</div><h1>${title}</h1><p>${subtitle}</p><div class="site">getfawnly.com</div>
-<img class="${picture.startsWith("lock/") ? "lock" : "phone"}" src="${file(picture)}">`;
+${Array.isArray(picture) ? `<div class="tiles">${picture.map((name) => `<img src="${file(name)}">`).join("")}</div>` : `<img class="${picture.startsWith("lock/") ? "lock" : "phone"}" src="${file(picture)}">`}`;
 
 const only = process.argv.slice(2);
 const tmp = mkdtempSync(path.join(os.tmpdir(), "cards-"));
